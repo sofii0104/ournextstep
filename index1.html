@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Next Step — Blog de Carreras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --ink: #1a1a18;
+      --ink-soft: #6b6b66;
+      --accent: #c8a96e;
+      --accent-dark: #a8863d;
+      --border: #e5e2dc;
+      --tag-bg: #f0ede8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247, 245, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 4rem;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-soft);
+      font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em;
+      text-transform: uppercase; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .hero {
+      max-width: 860px; margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+      text-align: center;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); font-weight: 500; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      font-size: 1.08rem; color: var(--ink-soft);
+      max-width: 560px; margin: 0 auto 2.4rem;
+    }
+    .hero-divider {
+      width: 48px; height: 2px;
+      background: var(--accent); margin: 0 auto;
+    }
+
+    .articles-section {
+      max-width: 1160px; margin: 0 auto;
+      padding: 5rem 2rem 8rem;
+    }
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-soft); margin-bottom: 3rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.6rem;
+    }
+
+    .card-featured {
+      grid-column: span 8;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 0.7s ease both;
+    }
+    .card-featured:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    }
+    .card-featured .card-img {
+      width: 100%; height: 340px;
+      background: linear-gradient(135deg, #1a1a18 0%, #3a3530 100%);
+      display: flex; align-items: flex-end;
+      padding: 2.4rem;
+      position: relative; overflow: hidden;
+    }
+    .card-featured .card-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(200,169,110,0.18) 0%, transparent 60%);
+    }
+    .card-img-icon {
+      font-size: 5rem; position: absolute; right: 2.5rem; top: 50%;
+      transform: translateY(-50%) rotate(-5deg);
+      opacity: 0.18; user-select: none;
+    }
+    .card-img-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: #fff; line-height: 1.2;
+      position: relative; z-index: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .card-small {
+      grid-column: span 4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-small:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    }
+    .card-small .card-img {
+      width: 100%; height: 170px;
+      display: flex; align-items: flex-end;
+      padding: 1.4rem;
+      position: relative; overflow: hidden;
+    }
+    .card-small .card-img-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: #fff; line-height: 1.25;
+      position: relative; z-index: 1;
+    }
+
+    .card-h {
+      grid-column: span 4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px; overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-h:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    }
+    .card-h .card-img {
+      width: 100%; height: 150px;
+      display: flex; align-items: flex-end;
+      padding: 1.4rem; position: relative; overflow: hidden;
+    }
+    .card-h .card-img-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: #fff; line-height: 1.25;
+      position: relative; z-index: 1;
+    }
+
+    .card-body { padding: 1.6rem 2rem 2rem; }
+    .card-small .card-body,
+    .card-h .card-body { padding: 1.2rem 1.4rem 1.6rem; }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--tag-bg); color: var(--accent-dark);
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 500; padding: 0.3rem 0.7rem; border-radius: 2px;
+      margin-bottom: 0.9rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.22rem; line-height: 1.35;
+      margin-bottom: 0.8rem; letter-spacing: -0.01em;
+    }
+    .card-small .card-title,
+    .card-h .card-title { font-size: 1rem; }
+    .card-excerpt {
+      font-size: 0.9rem; color: var(--ink-soft);
+      line-height: 1.65; margin-bottom: 1.4rem;
+    }
+    .card-small .card-excerpt,
+    .card-h .card-excerpt { font-size: 0.85rem; margin-bottom: 1rem; }
+    .card-meta {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.75rem; color: var(--ink-soft);
+    }
+    .card-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+    .read-more {
+      margin-left: auto; color: var(--accent); font-weight: 500;
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .read-more:hover { color: var(--accent-dark); }
+
+    .bg-aviation {
+      background: linear-gradient(135deg, #0f1f3d 0%, #1c3a6b 60%, #274d8a 100%);
+    }
+    .bg-sistemas1 {
+      background: linear-gradient(135deg, #1a1a18 0%, #2d4a3e 100%);
+    }
+    .bg-sistemas2 {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    }
+    .bg-derecho {
+      background: linear-gradient(135deg, #2d1a0e 0%, #5c3317 100%);
+    }
+    .bg-diseno {
+      background: linear-gradient(135deg, #1a0e2d 0%, #3d1f5c 100%);
+    }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(26,26,24,0.72); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 2rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 6px;
+      max-width: 720px; width: 100%; max-height: 88vh;
+      overflow-y: auto; position: relative;
+      animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .modal-header {
+      padding: 2.4rem 2.8rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-tag {
+      display: inline-block; background: var(--tag-bg); color: var(--accent-dark);
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 500; padding: 0.3rem 0.7rem; border-radius: 2px; margin-bottom: 1rem;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; line-height: 1.2; letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .modal-meta { font-size: 0.8rem; color: var(--ink-soft); }
+    .modal-body { padding: 2rem 2.8rem 2.8rem; }
+    .modal-body p { margin-bottom: 1.2rem; font-size: 0.97rem; color: #333; }
+    .modal-body h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.15rem;
+      margin: 1.8rem 0 0.6rem; letter-spacing: -0.01em;
+    }
+    .modal-body ul { padding-left: 1.4rem; margin-bottom: 1.2rem; }
+    .modal-body ul li { font-size: 0.95rem; margin-bottom: 0.4rem; color: #333; }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.4rem;
+      background: none; border: none; font-size: 1.5rem; cursor: pointer;
+      color: var(--ink-soft); transition: color 0.2s; line-height: 1;
+    }
+    .modal-close:hover { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 3rem 2rem;
+      color: var(--ink-soft); font-size: 0.82rem;
+    }
+    footer .foot-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--ink); margin-bottom: 0.4rem;
+    }
+    footer .foot-brand span { color: var(--accent); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(16px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6rem 2rem;
+    }
+    .about-inner {
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .about-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 2.4rem;
+    }
+    .about-title em { font-style: italic; color: var(--accent); }
+    .about-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2.4rem 2.8rem;
+      text-align: left;
+    }
+    .about-text {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .card-featured, .card-small, .card-h { grid-column: span 12; }
+      .card-featured .card-img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">Our <span>Next</span> Step</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#articles">Careers</a></li>
+    <li><a href="#about">About Us</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Career Guidance Blog</span>
+  <h1>Your next step<br>starts with <em>knowing yourself.</em></h1>
+  <p>We explore the careers of the future so you can make the most important decision of your life with clarity and confidence.</p>
+  <div class="hero-divider"></div>
+</section>
+
+<section class="articles-section" id="articles">
+  <div class="section-label">Recent Articles</div>
+  <div class="grid">
+
+    <article class="card-featured" onclick="openModal('aviacion')">
+      <div class="card-img bg-aviation">
+        <span class="card-img-icon">✈️</span>
+        <span class="card-img-title">✈️ Aviation & Piloting:<br>The Sky Is the Limit</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Aviation</span>
+        <h2 class="card-title">Aviation: A Career Full of Challenges, Learning, and Adventure</h2>
+        <p class="card-excerpt">Aviation connects countries, cultures, and people every day. It requires discipline, responsibility, and strong decision-making — and offers a lifestyle like no other.</p>
+        <div class="card-meta">
+          <span>Our Next Step</span>
+          <span class="card-meta-dot"></span>
+          <span>4 min read</span>
+          <a class="read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </article>
+
+
+    <article class="card-small" onclick="openModal('sistemas1')">
+      <div class="card-img bg-sistemas1">
+        <span class="card-img-icon" style="font-size:3.5rem;opacity:0.22;top:38%">💻</span>
+        <span class="card-img-title">💻 Systems Engineering:<br>Code the Future</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Technology</span>
+        <h2 class="card-title">Systems Engineering: Transforming Ideas into Solutions</h2>
+        <p class="card-excerpt">A career that combines logic, creativity, and innovation to solve real-world problems through technology.</p>
+        <div class="card-meta">
+          <span>4 min</span>
+          <a class="read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card-small" onclick="openModal('sistemas2')">
+      <div class="card-img bg-sistemas2">
+        <span class="card-img-icon" style="font-size:3.5rem;opacity:0.2;top:40%">🤖</span>
+        <span class="card-img-title">🤖 Computer Science<br>& AI: Build What's Next</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Technology</span>
+        <h2 class="card-title">Computer Science: From Curiosity to Creating Technology That Matters</h2>
+        <p class="card-excerpt">A journey through Technovation Girls, Python, and data science that led to a passion for building impactful solutions.</p>
+        <div class="card-meta">
+          <span>4 min</span>
+          <a class="read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card-h" onclick="openModal('derecho')">
+      <div class="card-img bg-derecho">
+        <span class="card-img-icon" style="font-size:3rem;opacity:0.2;top:40%">⚖️</span>
+        <span class="card-img-title">⚖️ Law & Justice:<br>Defend What Matters</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Law</span>
+        <h2 class="card-title">Law: Understanding Justice and Making a Positive Impact</h2>
+        <p class="card-excerpt">Inspired by family, drawn to commercial law, and motivated by the goal of helping businesses and shaping a fairer society.</p>
+        <div class="card-meta">
+          <span>4 min</span>
+          <a class="read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card-h" onclick="openModal('diseno')">
+      <div class="card-img bg-diseno">
+        <span class="card-img-icon" style="font-size:3rem;opacity:0.2;top:40%">🎨</span>
+        <span class="card-img-title">🎨 Graphic Design:<br>Where Art Speaks</span>
+      </div>
+      <div class="card-body">
+        <span class="card-tag">Graphic Design</span>
+        <h2 class="card-title">Graphic Design: Where Art Becomes Communication</h2>
+        <p class="card-excerpt">Typography, color, brand, and visual identity — the career that shapes how the world sees and understands what matters.</p>
+        <div class="card-meta">
+          <span>4 min</span>
+          <a class="read-more" href="#">Read →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <span class="hero-eyebrow">About Us</span>
+    <h2 class="about-title">Who is <em>Our Next Step?</em></h2>
+    <div class="about-card">
+      <p class="about-text">Choosing a career is one of the most important decisions we make… but also one of the hardest. There are so many options, so many opinions… and sometimes we don't know where to start. That's why we created this space — to explore this process and understand it better together.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-brand">Our <span>Next</span> Step</div>
+  <p>Career guidance blog · 2026</p>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-inner"></div>
+  </div>
+</div>
+
+<script>
+const articles = {
+  aviacion: {
+    tag: 'Aviation',
+    title: 'Aviation is one of the most exciting and important careers in the world',
+    meta: 'Michell Cohen, 12B · Our Next Step',
+    body: `
+      <p>Aviation is one of the most exciting and important careers in the world. It connects countries, cultures, and people every day through air transportation. Studying aviation means learning about aircraft operations, safety procedures, navigation, communication, and teamwork. It is a career that requires discipline, responsibility, and strong decision-making skills.</p>
+      <p>People who choose aviation can work in different areas such as pilots, flight attendants, air traffic controllers, aircraft mechanics, or airport management. Each role is essential to guarantee safe and efficient flights. Aviation professionals must be prepared to work under pressure and solve problems quickly, always putting safety first.</p>
+      <p>One of the best parts of this career is the opportunity to travel and experience new places. It also allows professionals to meet people from different cultures and build international connections. In addition, aviation continues to grow with new technology, creating more opportunities for the future.</p>
+      <p>Choosing aviation is choosing a career full of challenges, learning, and adventure. It is perfect for people who dream of flying, exploring the world, and being part of an industry that never stops moving. Aviation is not only a profession—it is a passion and a lifestyle.</p>
+      <p style="margin-top:2rem;font-size:0.85rem;color:#9a9a95;font-style:italic;">— Michell Cohen, 12B</p>
+    `
+  },
+  sistemas1: {
+    tag: 'Technology',
+    title: 'Systems and Computer Engineering: driving the technological development of today\'s world',
+    meta: 'Our Next Step',
+    body: `
+      <p>Systems and Computer Engineering is a career that drives the technological development of today's world. It focuses on the design, development, and implementation of computer systems that support processes in businesses, institutions, and everyday life. Throughout the program, students gain knowledge in programming, databases, networks, cybersecurity, and software development—essential skills in an increasingly digital society.</p>
+      <p>I chose this career because it combines logic, creativity, and innovation, allowing me to solve real-world problems through technology. It also offers many job opportunities, as professionals in this field are highly in demand across different industries, including healthcare, education, finance, and entertainment.</p>
+      <p>In the future, I aspire to become a professional capable of creating efficient, secure, and accessible technological solutions.</p>
+    `
+  },
+  sistemas2: {
+    tag: 'Technology',
+    title: 'Why I chose Computer Science: from medicine to building technology that matters',
+    meta: 'Sofía Acosta, 12B · Our Next Step',
+    body: `
+      <p>I chose to study Computer Science because my interests evolved through real experiences. At first, I wanted to study medicine, but as I got involved in different activities and programs, I discovered how much I enjoy technology and problem-solving. Participating in initiatives like Technovation Girls, where I worked on developing an app to connect students with volunteer opportunities, helped me realize that I don't just want to use technology—I want to create it.</p>
+      <p>I have also taken part in programs such as Python Essentials and Tech Horizons, where I was introduced to programming and data science. At the beginning, I felt nervous because it was something new, but over time I gained confidence and discovered how exciting it is to build solutions from scratch. These experiences showed me that Computer Science is a field where I can combine logic, creativity, and innovation.</p>
+      <p>I believe it is important to explore different areas before choosing a career, because that process helped me understand what I am truly passionate about. In the future, I want to become a software developer and create platforms that have a positive impact, especially in education and opportunities for young people.</p>
+      <p style="margin-top:2rem;font-size:0.85rem;color:#9a9a95;font-style:italic;">— Sofía Acosta, 12B</p>
+    `
+  },
+  derecho: {
+    tag: 'Law',
+    title: 'Choosing Law: a career that feels both challenging and meaningful',
+    meta: 'David García, 12B · Our Next Step',
+    body: `
+      <p>For me, choosing a career in law feels both challenging and meaningful. I have always been interested in understanding how rules shape society and how justice works in real life. Law is not just about memorizing rules; it is about analyzing situations, defending ideas, and helping people solve problems.</p>
+      <p>One important influence in my decision is my cousin, who is currently studying law. She has shown me what university life is like and how demanding the career can be. Through her experience, I have learned that studying law requires discipline, strong reading skills, and the ability to think critically. At the same time, she also motivates me because I see how passionate she is about what she does.</p>
+      <p>Another factor I consider is the future. Law offers many opportunities, and I am especially interested in becoming a commercial lawyer, working with businesses and helping them make important decisions. However, I know it also requires years of study and effort. Even with those challenges, I feel that this career matches my interests and goals, especially because I want to make a positive impact on society.</p>
+      <p style="margin-top:2rem;font-size:0.85rem;color:#9a9a95;font-style:italic;">— David García, 12B</p>
+    `
+  },
+  diseno: {
+    tag: 'Graphic Design',
+    title: 'Graphic Design: Where Art Becomes Communication',
+    meta: 'Our Next Step · Coming soon',
+    body: `
+      <p>Graphic Design is one of the most creative and versatile careers of the modern era. It is the art of visual communication — using color, typography, images, and layout to convey ideas, tell stories, and connect brands with people.</p>
+      <p>Graphic designers create visual content for brands, advertising, digital media, packaging, editorial publications, and more. Every logo, poster, website, or social media post you see has been carefully crafted by a designer who understood both the message and the audience.</p>
+      <p>With the growth of social media, e-commerce, and digital branding, skilled designers are in higher demand than ever. Graphic Design is a career for those who want to shape how the world sees and understands the things that matter.</p>
+      <p><em>If you have an eye for beauty and a desire to communicate, Graphic Design might be the canvas where you build your future.</em></p>
+    `
+  }
+};
+
+function openModal(id) {
+  const art = articles[id];
+  document.getElementById('modal-inner').innerHTML = `
+    <div class="modal-header">
+      <span class="modal-tag">${art.tag}</span>
+      <h2 class="modal-title">${art.title}</h2>
+      <p class="modal-meta">${art.meta}</p>
+    </div>
+    <div class="modal-body">${art.body}</div>
+  `;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
